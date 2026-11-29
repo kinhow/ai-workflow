@@ -156,6 +156,9 @@ p { margin: 0 0 16px; max-width: 38em; }
 .dg .n-mine-t { fill: var(--ink); } .dg .n-mine-s { fill: var(--ai); }
 .dg .n-other { fill: var(--dg-panel); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .dg .n-other-t { fill: var(--ink); } .dg .n-other-s { fill: var(--muted); }
+.dg-wide { width: min(920px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.dg .n-hand { fill: var(--dg-panel); stroke: var(--muted); stroke-width: 1.5; }
+.dg .n-hand-t { fill: var(--ink); } .dg .n-hand-s { fill: var(--muted); }
 .old-flow { margin: 24px 0; border-top: 1px solid var(--rule); padding-top: 12px; }
 .old-flow summary { cursor: pointer; font-weight: 700; color: var(--muted); }
 
@@ -228,67 +231,71 @@ ul.plain li { margin-bottom: 8px; }
 
 <h2>The workflow</h2>
 <p>In November I moved the start of the workflow from the engineer's first ticket to the PM's first idea. Now each role works with an AI agent, and a person approves each step before the next one starts.</p>
-<div class="dg-wrap">
-<svg class="dg" viewBox="0 0 728 756" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-flow-title team-flow-desc">
+<div class="dg-wrap dg-wide">
+<svg class="dg" viewBox="0 0 920 300" style="min-width:860px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-flow-title team-flow-desc">
 <title id="team-flow-title">From idea to merge: who does each step</title>
-<desc id="team-flow-desc">Nine steps across five roles: PM, designer, QA, engineering lead and web developer. The PM grills the idea against the business rules and gets a PRD. The designer checks the design against the PRD. At hand-off, QA approves the test cases and the engineering lead approves the master spec. Then a sub-agent writes the web spec and builds it test-first, and a person merges.</desc>
+<desc id="team-flow-desc">Five steps in one line: the PM grills the idea against the business rules and approves the PRD, the designer checks the design against the PRD, the PM signs off the design spec and prototype, QA approves the test cases, and the engineering lead and QA approve the master spec. Then the flow splits into four platforms: web, backend, Android and iOS. Each platform has its own sub-agent that writes its spec, builds test-first and opens a pull request. I own the product steps and the web platform. The other platforms run their own version of my workflow.</desc>
 <defs><marker id="tf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-head"/></marker></defs>
-<rect x="4" y="8" width="140" height="700" rx="8" class="p p-lane"/>
-<text x="74.0" y="36" class="t-panel">PM</text>
-<rect x="148" y="8" width="140" height="700" rx="8" class="p p-lane"/>
-<text x="218.0" y="36" class="t-panel">Designer</text>
-<rect x="292" y="8" width="140" height="700" rx="8" class="p p-lane"/>
-<text x="362.0" y="36" class="t-panel">QA</text>
-<rect x="436" y="8" width="140" height="700" rx="8" class="p p-lane"/>
-<text x="506.0" y="36" class="t-panel">Eng lead</text>
-<rect x="580" y="8" width="140" height="700" rx="8" class="p p-lane"/>
-<text x="650.0" y="36" class="t-panel">Web dev</text>
-<path class="a" d="M74.0,100 L74.0,127" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M74.0,172 L74.0,178 Q74.0,186 82.0,186 L210.0,186 Q218.0,186 218.0,194 L218.0,199" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M218.0,244 L218.0,271" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M218.0,316 L218.0,322 Q218.0,330 226.0,330 L354.0,330 Q362.0,330 362.0,338 L362.0,343" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M362.0,388 L362.0,394 Q362.0,402 370.0,402 L498.0,402 Q506.0,402 506.0,410 L506.0,415" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M506.0,460 L506.0,466 Q506.0,474 514.0,474 L642.0,474 Q650.0,474 650.0,482 L650.0,487" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M650.0,532 L650.0,559" marker-end="url(#tf-arrow)"/>
-<path class="a" d="M650.0,604 L650.0,631" marker-end="url(#tf-arrow)"/>
-<rect x="10.0" y="56" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="10.0" y="56" width="128" height="44" rx="6" class="n-mine"/>
-<text x="74.0" y="75" class="t-name n-mine-t">Idea → PRD</text>
-<text x="74.0" y="89" class="t-sub n-mine-s">AI GRILLS VS RULES</text>
-<rect x="10.0" y="128" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="10.0" y="128" width="128" height="44" rx="6" class="n-mine"/>
-<text x="74.0" y="147" class="t-name n-mine-t">PRD approved</text>
-<text x="74.0" y="161" class="t-sub n-mine-s">PM ONLY</text>
-<rect x="154.0" y="200" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="154.0" y="200" width="128" height="44" rx="6" class="n-mine"/>
-<text x="218.0" y="219" class="t-name n-mine-t">Design + gap check</text>
-<text x="218.0" y="233" class="t-sub n-mine-s">AI CHECKS VS PRD</text>
-<rect x="154.0" y="272" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="154.0" y="272" width="128" height="44" rx="6" class="n-mine"/>
-<text x="218.0" y="291" class="t-name n-mine-t">Spec + prototype</text>
-<text x="218.0" y="305" class="t-sub n-mine-s">PM SIGNS OFF</text>
-<rect x="298.0" y="344" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="298.0" y="344" width="128" height="44" rx="6" class="n-other"/>
-<text x="362.0" y="363" class="t-name n-other-t">Test cases</text>
-<text x="362.0" y="377" class="t-sub n-other-s">AI WRITES, QA OKS</text>
-<rect x="442.0" y="416" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="442.0" y="416" width="128" height="44" rx="6" class="n-other"/>
-<text x="506.0" y="435" class="t-name n-other-t">Master spec</text>
-<text x="506.0" y="449" class="t-sub n-other-s">LEAD + QA APPROVE</text>
-<rect x="586.0" y="488" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="586.0" y="488" width="128" height="44" rx="6" class="n-mine"/>
-<text x="650.0" y="507" class="t-name n-mine-t">Web spec</text>
-<text x="650.0" y="521" class="t-sub n-mine-s">SUB-AGENT WRITES</text>
-<rect x="586.0" y="560" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="586.0" y="560" width="128" height="44" rx="6" class="n-mine"/>
-<text x="650.0" y="579" class="t-name n-mine-t">Build with TDD</text>
-<text x="650.0" y="593" class="t-sub n-mine-s">ONE AC AT A TIME</text>
-<rect x="586.0" y="632" width="128" height="44" rx="6" class="dg-mask"/>
-<rect x="586.0" y="632" width="128" height="44" rx="6" class="n-mine"/>
-<text x="650.0" y="651" class="t-name n-mine-t">PR → merge</text>
-<text x="650.0" y="665" class="t-sub n-mine-s">PERSON MERGES</text>
-<rect x="4" y="728" width="24" height="14" rx="3" class="n-mine"/><text x="36" y="739" class="t-leg">Workflow I own (product and web)</text>
-<rect x="260" y="728" width="24" height="14" rx="3" class="n-other"/><text x="292" y="739" class="t-leg">Hand-off steps (QA and Eng lead)</text>
+<path class="a" d="M136,140 L163,140" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M280,140 L307,140" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M424,140 L451,140" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M568,140 L595,140" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M712,140 L728,140"/>
+<path class="a" d="M728,64 L728,216"/>
+<path class="a" d="M728,64 Q728,56 736,56 L747,56" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M728,112 L747,112" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M728,168 L747,168" marker-end="url(#tf-arrow)"/>
+<path class="a" d="M728,216 Q728,224 736,224 L747,224" marker-end="url(#tf-arrow)"/>
+<text x="78" y="100" class="t-cap">PM</text>
+<rect x="20" y="112" width="116" height="56" rx="6" class="dg-mask"/>
+<rect x="20" y="112" width="116" height="56" rx="6" class="n-mine"/>
+<text x="78" y="131" class="t-name n-mine-t">Idea → PRD</text>
+<text x="78" y="146" class="t-sub n-mine-s">AI GRILLS VS RULES</text>
+<text x="78" y="158" class="t-sub n-mine-s">PM APPROVES</text>
+<text x="222" y="100" class="t-cap">DESIGNER</text>
+<rect x="164" y="112" width="116" height="56" rx="6" class="dg-mask"/>
+<rect x="164" y="112" width="116" height="56" rx="6" class="n-mine"/>
+<text x="222" y="131" class="t-name n-mine-t">Design check</text>
+<text x="222" y="146" class="t-sub n-mine-s">AI FINDS PRD GAPS</text>
+<text x="222" y="158" class="t-sub n-mine-s">DESIGNER FIXES</text>
+<text x="366" y="100" class="t-cap">DESIGNER</text>
+<rect x="308" y="112" width="116" height="56" rx="6" class="dg-mask"/>
+<rect x="308" y="112" width="116" height="56" rx="6" class="n-mine"/>
+<text x="366" y="131" class="t-name n-mine-t">Spec + prototype</text>
+<text x="366" y="146" class="t-sub n-mine-s">AI WRITES + BUILDS</text>
+<text x="366" y="158" class="t-sub n-mine-s">PM SIGNS OFF</text>
+<text x="510" y="100" class="t-cap">QA</text>
+<rect x="452" y="112" width="116" height="56" rx="6" class="dg-mask"/>
+<rect x="452" y="112" width="116" height="56" rx="6" class="n-hand"/>
+<text x="510" y="131" class="t-name n-hand-t">Test cases</text>
+<text x="510" y="146" class="t-sub n-hand-s">AI WRITES</text>
+<text x="510" y="158" class="t-sub n-hand-s">QA APPROVES</text>
+<text x="654" y="100" class="t-cap">ENG LEAD</text>
+<rect x="596" y="112" width="116" height="56" rx="6" class="dg-mask"/>
+<rect x="596" y="112" width="116" height="56" rx="6" class="n-hand"/>
+<text x="654" y="131" class="t-name n-hand-t">Master spec</text>
+<text x="654" y="146" class="t-sub n-hand-s">AI WRITES</text>
+<text x="654" y="158" class="t-sub n-hand-s">LEAD + QA APPROVE</text>
+<text x="824" y="22" class="t-cap">EACH PLATFORM</text>
+<rect x="748" y="34" width="152" height="44" rx="6" class="dg-mask"/>
+<rect x="748" y="34" width="152" height="44" rx="6" class="n-mine"/>
+<text x="824" y="53" class="t-name n-mine-t">Web</text>
+<text x="824" y="67" class="t-sub n-mine-s">SUB-AGENT: SPEC → TDD → PR</text>
+<rect x="748" y="90" width="152" height="44" rx="6" class="dg-mask"/>
+<rect x="748" y="90" width="152" height="44" rx="6" class="n-other"/>
+<text x="824" y="109" class="t-name n-other-t">Backend</text>
+<text x="824" y="123" class="t-sub n-other-s">SUB-AGENT: SPEC → TDD → PR</text>
+<rect x="748" y="146" width="152" height="44" rx="6" class="dg-mask"/>
+<rect x="748" y="146" width="152" height="44" rx="6" class="n-other"/>
+<text x="824" y="165" class="t-name n-other-t">Android</text>
+<text x="824" y="179" class="t-sub n-other-s">SUB-AGENT: SPEC → TDD → PR</text>
+<rect x="748" y="202" width="152" height="44" rx="6" class="dg-mask"/>
+<rect x="748" y="202" width="152" height="44" rx="6" class="n-other"/>
+<text x="824" y="221" class="t-name n-other-t">iOS</text>
+<text x="824" y="235" class="t-sub n-other-s">SUB-AGENT: SPEC → TDD → PR</text>
+<rect x="20" y="275" width="24" height="14" rx="3" class="n-mine"/><text x="52" y="286" class="t-leg">My workflow (product and web)</text>
+<rect x="250" y="275" width="24" height="14" rx="3" class="n-hand"/><text x="282" y="286" class="t-leg">Hand-off (QA and Eng lead)</text>
+<rect x="470" y="275" width="24" height="14" rx="3" class="n-other"/><text x="502" y="286" class="t-leg">Other platforms: their own version of my workflow</text>
 </svg>
 </div>
 <ol class="flow">
@@ -298,9 +305,9 @@ ul.plain li { margin-bottom: 8px; }
   <li><span class="what">Design spec and prototype</span><span class="owner both">Agent, then PM</span><span class="why">The PM signs off the design. The agent writes the design spec and builds a clickable prototype. Then the PM hands off to the Eng lead and QA.</span></li>
   <li><span class="what">Test cases</span><span class="owner both">Agent, then QA</span><span class="why">A tech agent writes the QA test cases from the PRD and the design spec. QA approves them.</span></li>
   <li><span class="what">Master spec</span><span class="owner both">Agent, then Eng lead</span><span class="why">The agent writes one master spec for every platform: scope, shared decisions and the API contract. It waits for the QA test cases. The Eng lead and QA approve it.</span></li>
-  <li><span class="what">Web spec</span><span class="owner both">Sub-agent, then web dev</span><span class="why">A web dev takes the web part. A sub-agent for that platform writes the web spec. The web dev approves it.</span></li>
-  <li><span class="what">Build with TDD</span><span class="owner agent">Agent</span><span class="why">The agent builds test-first, one acceptance criterion at a time, until the tests and the typecheck pass. An AI review runs before the pull request.</span></li>
-  <li><span class="what">Review and merge</span><span class="owner human">Web dev</span><span class="why">A person reviews the pull request and merges it. No pull request merges without a human approval.</span></li>
+  <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">The master spec splits into web, backend, Android and iOS. Each platform has its own sub-agent that writes its spec, and a dev from that platform approves it. I own the web part. I shared this workflow with the other platform teams, and each team built its own skills from it.</span></li>
+  <li><span class="what">Build with TDD (web)</span><span class="owner agent">Agent</span><span class="why">The agent builds test-first, one acceptance criterion at a time, until the tests and the typecheck pass. An AI review runs before the pull request.</span></li>
+  <li><span class="what">Review and merge (web)</span><span class="owner human">Web dev</span><span class="why">A person reviews the pull request and merges it. No pull request merges without a human approval.</span></li>
 </ol>
 <p>A gap is fixed when it is found, not parked for later. The team is 55+ people: 40+ engineers on 5 platforms, plus 5 PMs, 5 designers and 5 QAs.</p>
 <details class="old-flow">
