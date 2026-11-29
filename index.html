@@ -97,6 +97,8 @@ p { margin: 0 0 16px; max-width: 38em; }
   .stages li:nth-child(6) { animation-delay: 400ms; } .stages li:nth-child(7) { animation-delay: 480ms; }
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 }
+.facts { margin: 0 0 32px; }
+.facts li { margin: 6px 0; }
 .caption { font-size: 14px; color: var(--muted); margin: 16px 0 0; }
 
 .hooks { margin: 20px 0 24px; }
@@ -188,49 +190,17 @@ ul.plain li { margin-bottom: 8px; }
 </header>
 
 <h1>I make AI agents safe for a whole product&nbsp;team.</h1>
-<p class="lede">Not with better prompts. With context engineering, Claude Code hooks, subagents, plugins, and a spec-driven workflow. It started with the engineers. Now it covers PMs, designers and QA too. This is what I built at Mudah.my in 2026, in the order that I built it.</p>
-
-<figure aria-labelledby="st-cap" style="margin:0">
-<ol class="stages">
-  <li><time datetime="2026-03">Mar</time><b>Context files</b><span>The first agent commits. Instruction files with path-scoped rules, so the agent reads only the rules for the files that it changes.</span></li>
-  <li><time datetime="2026-04">Apr</time><b>Guardrails</b><span>CLAUDE.md, 2 subagents (an engineer and a reviewer), and hooks that block unsafe actions and stop a PR until the tests pass.</span></li>
-  <li><time datetime="2026-05">May</time><b>Team plugins</b><span>A Claude Code plugin marketplace, so the whole team installs the same skills and hooks.</span></li>
-  <li><time datetime="2026-08">Aug</time><b>Shared words</b><span>ADRs and a glossary, so the agent uses the same domain words as the product team.</span></li>
-  <li><time datetime="2026-09">Sep</time><b>Spec-driven workflow</b><span>Business rules for each product, a rule check before each spec, the 8-step workflow, and an eval gate on each plugin release.</span></li>
-  <li><time datetime="2026-10">Oct</time><b>Context budget</b><span>Shorter skill text that fits the agent's skill list, and a staging merge that fixes safe conflicts by itself.</span></li>
-  <li><time datetime="2026-11">Nov</time><b>The whole team</b><span>A planning flow for PMs and designers, one skills plugin for every platform, and AI agents in Slack.</span></li>
-</ol>
-<figcaption class="caption" id="st-cap">Each step has a commit in the work repos. The repos are private, so this page shows the method.</figcaption>
-</figure>
-<p class="stack"><b>AI tooling</b> Claude Code, context engineering, hooks, subagents, skills, plugins, multi-agent orchestration, MCP (Jira, Context7), evals, spec-driven development</p>
-<p class="stack" style="margin-top:6px"><b>Frontend</b> Next.js 16, React 19, TypeScript, TanStack Query, Zustand</p>
-
-<h2>The problem</h2>
-<p>AI coding agents write code fast. They do not know the business rules of a marketplace: which listing fields a dealer must fill, which prices the page can show, which SEO rules apply. A fast agent with no rules gives fast code that breaks a rule in a quiet way. A reviewer then finds the problem late, or a user finds it in production.</p>
-<p>So the question for the team was not "Which model do we use?" It was "What must the agent know before it starts, and what must it pass before it merges?"</p>
-
-<h2>Context engineering</h2>
-<p>An agent can only follow the rules that are in its context. If the context holds too much, the agent misses the rules that matter. So each task must load the correct context, and only that context.</p>
-<ul class="plain">
-  <li><strong>CLAUDE.md files</strong> hold the project rules. Conditional blocks apply only when the task matches them.</li>
-  <li><strong>Path-scoped rules</strong> load only when the agent changes a file under that path.</li>
-  <li><strong>ADRs and a glossary</strong> give the agent each past decision and the team's domain words.</li>
-  <li><strong>Progressive disclosure:</strong> I split a 29 KB coding standard into a hub and 8 topic files. Each skill is a short entry file that points to its topic files. A CI check fails any skill entry file that is over the word limit.</li>
+<p class="lede">A planning and coding workflow where AI agents do the slow work and a person approves each step. From a PM's first idea to a merged pull request. Built at Mudah.my, March to November 2026.</p>
+<ul class="plain facts">
+  <li><b>55+ people</b> use it: 40+ engineers on 5 platforms, 5 PMs, 5 designers, 5 QAs.</li>
+  <li><b>I own</b> the product and web workflows. The other platforms built their own version from it.</li>
+  <li><b>Every step</b> has a person who approves it. No pull request merges without a human.</li>
 </ul>
 
-<h2>Guardrails</h2>
-<p>An instruction in CLAUDE.md is a request. A hook is a rule, because Claude Code runs it each time. I put the rules that must never break into hooks:</p>
-<dl class="hooks">
-  <div><dt>Before a command <code>PreToolUse</code></dt><dd>Block dangerous commands, and protect key files from edits.</dd></div>
-  <div><dt>After an edit <code>PostToolUse</code></dt><dd>Format and lint the changed file.</dd></div>
-  <div><dt>Before the agent stops <code>Stop</code></dt><dd>Run the typecheck, so the agent fixes its type errors first.</dd></div>
-  <div><dt>Before a PR</dt><dd>Block the PR until the tests pass.</dd></div>
-  <div><dt>Session start, each prompt <code>SessionStart</code> <code>UserPromptSubmit</code></dt><dd>Load the business rules of the product into the agent's context.</dd></div>
-</dl>
-<p>2 subagents split the work: an engineer writes the code, and a reviewer checks it with a clean context.</p>
+<h2>The problem</h2>
+<p>AI agents write code fast, but they don't know the business rules. Fast code that quietly breaks a rule is found late, or by a user. So the real question was: what must the agent know before it starts, and what must it pass before it merges?</p>
 
 <h2>The workflow</h2>
-<p>In November I moved the start of the workflow from the engineer's first ticket to the PM's first idea. Now each role works with an AI agent, and a person approves each step before the next one starts.</p>
 <div class="dg-wrap dg-wide">
 <svg class="dg" viewBox="0 0 960 300" style="min-width:900px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-flow-title team-flow-desc">
 <title id="team-flow-title">From idea to merge: who does each step</title>
@@ -304,185 +274,39 @@ ul.plain li { margin-bottom: 8px; }
 </svg>
 </div>
 <ol class="flow">
-  <li><span class="what">Shape the idea</span><span class="owner both">Agent, then PM</span><span class="why">The agent reads the business rules and domain knowledge for the area first. Then it asks the PM questions until no gap is left, and writes the PRD.</span></li>
-  <li><span class="what">Approve the PRD</span><span class="owner human">PM</span><span class="why">Only the PM approves the PRD. Design waits for that approval.</span></li>
-  <li><span class="what">Design and gap check</span><span class="owner both">Agent, PM and designer</span><span class="why">The agent runs the design check and finds gaps, like a missing screen state for an AC. It tags the PM on Slack with each gap question. The PM answers through the agent, and each answer updates the PRD, so the PRD and the design stay in sync. The designer updates the design and runs the check again, until 0 gaps.</span></li>
-  <li><span class="what">Design spec and prototype</span><span class="owner both">Agent, then PM</span><span class="why">The agent writes the design spec and builds a clickable prototype, then tags the PM. The PM approves and hands off 3 files to the tech agent: <code>prd.md</code>, <code>design-spec.md</code> and <code>prototype.html</code>.</span></li>
-  <li><span class="what">Test cases</span><span class="owner both">Agent, then QA</span><span class="why">A tech agent writes the QA test cases from the PRD and the design spec. QA approves them.</span></li>
-  <li><span class="what">Master spec</span><span class="owner both">Agent, then Eng lead</span><span class="why">The agent writes one master spec for every platform: scope, shared decisions and the API contract. It waits for the QA test cases. The Eng lead and QA approve it.</span></li>
-  <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">The master spec splits into web, backend, Android and iOS. Each platform has its own sub-agent that writes its spec, and a dev from that platform approves it. I own the web part. I shared this workflow with the other platform teams, and each team built its own skills from it.</span></li>
-  <li><span class="what">Build with TDD (web)</span><span class="owner agent">Agent</span><span class="why">The agent builds test-first, one acceptance criterion at a time, until the tests and the typecheck pass. An AI review runs before the pull request.</span></li>
-  <li><span class="what">Review and merge (web)</span><span class="owner human">Web dev</span><span class="why">A person reviews the pull request and merges it. No pull request merges without a human approval.</span></li>
+  <li><span class="what">Shape the idea</span><span class="owner both">Agent, then PM</span><span class="why">The agent checks the idea against the business rules, asks the PM questions until no gap is left, and writes the PRD.</span></li>
+  <li><span class="what">Approve the PRD</span><span class="owner human">PM</span><span class="why">Design waits for the PM's approval.</span></li>
+  <li><span class="what">Design check</span><span class="owner both">Agent, PM and designer</span><span class="why">The agent finds gaps between the design and the PRD and asks the PM on Slack. The designer fixes them until 0 gaps.</span></li>
+  <li><span class="what">Design spec and prototype</span><span class="owner both">Agent, then PM</span><span class="why">The PM approves and hands off <code>prd.md</code>, <code>design-spec.md</code> and <code>prototype.html</code>.</span></li>
+  <li><span class="what">Test cases</span><span class="owner both">Agent, then QA</span><span class="why">The tech agent writes the test cases. QA approves them.</span></li>
+  <li><span class="what">Master spec</span><span class="owner both">Agent, then Eng lead</span><span class="why">One spec for every platform: scope, shared decisions and the API. The Eng lead and QA approve it.</span></li>
+  <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">Each platform has its own sub-agent that writes its spec. I own web.</span></li>
+  <li><span class="what">Build with TDD</span><span class="owner agent">Agent</span><span class="why">Test first, one acceptance criterion at a time, then an AI review.</span></li>
+  <li><span class="what">Review and merge</span><span class="owner human">Person</span><span class="why">A person reviews the pull request and merges it.</span></li>
 </ol>
-<p>A gap is fixed when it is found, not parked for later. The team is 55+ people: 40+ engineers on 5 platforms, plus 5 PMs, 5 designers and 5 QAs.</p>
-<details class="old-flow">
-<summary>Before November: the 8-step engineer workflow</summary>
 
-<p>Each feature goes through the same 8 steps. Steps 1 to 6 are commands from an open-source skills workflow. My plugins add the business-rule check at the start, and the staging merge for QA at the end. The agent does the slow, repeated work. A person owns each decision.</p>
-<div class="dg-wrap">
-<svg class="dg" viewBox="0 0 728 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workflow-title workflow-desc">
-<title id="workflow-title">The AI agentic coding workflow</title>
-<desc id="workflow-desc">Eight steps in three phases: plan, build, and ship. A business-rule check after the grill sends a domain gap to a GitHub issue assigned to the engineer, and the feature work continues.</desc>
-<defs>
-<marker id="dg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-head"/></marker>
-</defs>
-<rect x="4" y="8" width="290" height="344" rx="12" class="p p-plan"/>
-<rect x="310" y="8" width="200" height="344" rx="12" class="p p-build"/>
-<rect x="526" y="8" width="198" height="344" rx="12" class="p p-ship"/>
-<text x="149" y="38" class="t-panel">Plan</text>
-<text x="410" y="38" class="t-panel">Build</text>
-<text x="625" y="38" class="t-panel">Ship</text>
-<text x="149" y="336" class="t-cap">The rules are checked first</text>
-<text x="410" y="336" class="t-cap">Small, tested slices</text>
-<text x="625" y="336" class="t-cap">A person merges</text>
-
-<!-- arrows first -->
-<path d="M94,100 V129" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M150,160 H183" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M94,190 V229" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M234,180 V242 Q234,250 226,250 H170" class="a a-dash" marker-end="url(#dg-arrow)"/>
-<path d="M94,270 V292 Q94,300 102,300 H294 Q302,300 302,292 V88 Q302,80 310,80 H334" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M410,100 V149" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M410,190 V239" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M335,268 H331 Q323,268 323,260 V170 Q323,162 331,162 H334" class="a a-dash" marker-end="url(#dg-arrow)"/>
-<path d="M485,260 H510 Q518,260 518,252 V88 Q518,80 526,80 H549" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M625,100 V149" class="a" marker-end="url(#dg-arrow)"/>
-<path d="M625,190 V239" class="a" marker-end="url(#dg-arrow)"/>
-<rect x="155" y="140" width="24" height="12" rx="2" class="dg-mask"/><text x="167" y="149" class="t-arrow">NO</text>
-<rect x="102" y="203" width="26" height="12" rx="2" class="dg-mask"/><text x="115" y="212" class="t-arrow">YES</text>
-<rect x="173" y="205" width="53" height="12" rx="2" class="dg-mask"/><text x="199.5" y="214" class="t-arrow">CONTINUES</text>
-<rect x="331" y="209" width="48" height="12" rx="2" class="dg-mask"/><text x="355" y="218" class="t-arrow">FINDINGS</text>
-
-<!-- nodes -->
-<rect x="19" y="60" width="150" height="40" rx="8" class="dg-mask"/><rect x="19" y="60" width="150" height="40" rx="8" class="n-agent"/><text x="94" y="78" class="t-name n-agent-t">1 Grill the request</text><text x="94" y="91" class="t-sub n-agent-s">/grill-with-docs</text>
-<polygon points="94,130 150,160 94,190 38,160" class="n-dec"/>
-<text x="94" y="157" class="t-dec">Rules cover</text><text x="94" y="171" class="t-dec">the area?</text>
-<rect x="184" y="140" width="100" height="40" rx="20" class="dg-mask"/><rect x="184" y="140" width="100" height="40" rx="20" class="n-issue"/><text x="234" y="158" class="t-name n-issue-t">GitHub issue</text><text x="234" y="171" class="t-sub n-issue-s">assignee: @me</text>
-<rect x="19" y="230" width="150" height="40" rx="8" class="dg-mask"/><rect x="19" y="230" width="150" height="40" rx="8" class="n-agent"/><text x="94" y="248" class="t-name n-agent-t">2 Write the spec</text><text x="94" y="261" class="t-sub n-agent-s">/to-spec</text>
-<rect x="335" y="60" width="150" height="40" rx="8" class="dg-mask"/><rect x="335" y="60" width="150" height="40" rx="8" class="n-agent"/><text x="410" y="78" class="t-name n-agent-t">3 Cut the tickets</text><text x="410" y="91" class="t-sub n-agent-s">/to-tickets</text>
-<rect x="335" y="150" width="150" height="40" rx="8" class="dg-mask"/><rect x="335" y="150" width="150" height="40" rx="8" class="n-agent"/><text x="410" y="168" class="t-name n-agent-t">4 Implement</text><text x="410" y="181" class="t-sub n-agent-s">/implement</text>
-<rect x="335" y="240" width="150" height="40" rx="8" class="dg-mask"/><rect x="335" y="240" width="150" height="40" rx="8" class="n-agent"/><text x="410" y="258" class="t-name n-agent-t">5 Review the code</text><text x="410" y="271" class="t-sub n-agent-s">/code-review</text>
-<rect x="550" y="60" width="150" height="40" rx="8" class="dg-mask"/><rect x="550" y="60" width="150" height="40" rx="8" class="n-agent"/><text x="625" y="78" class="t-name n-agent-t">6 Write the PR</text><text x="625" y="91" class="t-sub n-agent-s">/pr</text>
-<rect x="550" y="150" width="150" height="40" rx="8" class="dg-mask"/><rect x="550" y="150" width="150" height="40" rx="8" class="n-agent"/><text x="625" y="168" class="t-name n-agent-t">7 Merge to staging</text><text x="625" y="181" class="t-sub n-agent-s">/merge-to-staging</text>
-<rect x="550" y="240" width="150" height="40" rx="8" class="dg-mask"/><rect x="550" y="240" width="150" height="40" rx="8" class="n-person"/><text x="625" y="258" class="t-name n-person-t">8 Merge to main</text><text x="625" y="271" class="t-sub n-person-s">person approves</text>
-
-<!-- legend -->
-<line x1="4" y1="364" x2="724" y2="364" class="dg-rule"/>
-<rect x="4" y="378" width="24" height="14" rx="4" class="n-agent"/><text x="36" y="389" class="t-leg">Agent step</text>
-<rect x="140" y="378" width="24" height="14" rx="4" class="n-person"/><text x="172" y="389" class="t-leg">Person step</text>
-<polygon points="290,378 300,385 290,392 280,385" class="n-dec"/><text x="308" y="389" class="t-leg">Rule check</text>
-<rect x="404" y="378" width="24" height="14" rx="7" class="n-issue"/><text x="436" y="389" class="t-leg">GitHub issue</text>
-<line x1="556" y1="385" x2="584" y2="385" class="a a-dash"/><text x="592" y="389" class="t-leg">Loop or side path</text>
-</svg>
-</div>
-<ol class="flow">
-  <li><span class="what">Grill the request <code>/grill-with-docs</code></span><span class="owner both">Agent, then person</span><span class="why">Before the first question, the agent loads every domain skill for the repo and checks the PRD against its business rules. Then it asks the engineer questions until the plan has no gaps.</span></li>
-  <li><span class="what">Write the spec <code>/to-spec</code></span><span class="owner agent">Agent</span><span class="why">The agent writes the spec as a GitHub issue, from the answers in the grill. A new or changed business rule goes in as a decision, with the link to its rule update.</span></li>
-  <li><span class="what">Cut the tickets <code>/to-tickets</code></span><span class="owner agent">Agent</span><span class="why">Thin slices, end to end, into Jira. A slice with more than 15 files or 400 lines of code is split, so that a person can read each pull request.</span></li>
-  <li><span class="what">Build each ticket <code>/implement</code></span><span class="owner agent">Agent</span><span class="why">Test first, 1 ticket at a time. Or all ready tickets in parallel, on 1 integration branch.</span></li>
-  <li><span class="what">Review the code <code>/code-review</code></span><span class="owner agent">Agent</span><span class="why">2 checks: the team coding standards, and the spec. Findings go back to step 4. Then a browser test writes a report with screenshots and API calls.</span></li>
-  <li><span class="what">Write the pull request <code>/pr</code></span><span class="owner agent">Agent</span><span class="why">The PR body shows the smallest visual of the change, before-and-after proof that it works, and how easy it is to undo.</span></li>
-  <li><span class="what">Merge to staging for QA <code>/merge-to-staging</code></span><span class="owner agent">Agent</span><span class="why">The agent checks that the branch is clean and pushed, merges it into a staging branch, and CI puts it on the staging site. It stops for a person if a conflict is not safe to fix.</span></li>
-  <li><span class="what">Review and merge to main</span><span class="owner human">Person</span><span class="why">After QA passes, an engineer reviews the pull request. No pull request merges without a human approval.</span></li>
-</ol>
-</details>
-
-<h2>When the grill finds a gap</h2>
-<p>A business rule is something that a product page must always do. Code that breaks a rule is a bug. The rules live in domain skills, 1 plugin for each product, each rule with its reason.</p>
-<p>A hook starts each time an engineer runs the grill. Before the first question, the agent compares the request with the rules and reports 1 of 4 results:</p>
-<dl class="gaps">
-  <div class="gap-new"><dt>No skill covers the area</dt><dd>This is a domain gap. The agent searches for an open <code>domain-gap</code> issue. If there is none, it asks the engineer, then creates the GitHub issue and assigns it to that engineer. The feature work continues: the agent reads the code for that area and says that no rules cover it. Later, the same engineer turns the issue into a new domain skill.</dd></div>
-  <div><dt>A rule changes, or a rule is missing</dt><dd>The agent says so first. The engineer updates the domain skill in a pull request, then the grill continues. The spec quotes the new rule with that link.</dd></div>
-  <div><dt>The A/B test setup is not clear</dt><dd>The agent asks in its first round. It never guesses which users are in which group.</dd></div>
-  <div><dt>No rule is touched</dt><dd>The agent says so, and the grill continues. Most style changes end here.</dd></div>
+<h2>What I built</h2>
+<dl class="hooks">
+  <div><dt>Context engineering</dt><dd>The agent loads only the rules for the task: CLAUDE.md, path-scoped rules, ADRs and a glossary. Before each grill, it checks the request against the business rules and opens a GitHub issue for any gap.</dd></div>
+  <div><dt>Hooks</dt><dd>A prompt is a request; a hook is a rule. Hooks block unsafe commands, and stop the agent until the tests and the typecheck pass.</dd></div>
+  <div><dt>Plugins + evals</dt><dd>A Claude Code plugin marketplace for 5 product repos, then one skills plugin for all 5 platform teams. I led the move. Each skill ships only if an eval shows it makes the output better.</dd></div>
+  <div><dt>React + TS rules</dt><dd>A test-first table for business rules, hooks with logic and bug fixes. TypeScript rules that parse outside data at the edge and give each meaning its own type.</dd></div>
+  <div><dt>Slack agents</dt><dd>With a teammate: a product agent and a tech agent in Slack. The tech agent starts one sub-agent per platform, in parallel. I wrote the prompts, the skills and the PRD approval gate.</dd></div>
+  <div><dt>Teaching</dt><dd>I run sessions for engineers, review pull requests written by AI agents, and help PMs and designers use the flow.</dd></div>
 </dl>
-<p>This is the command that the hook gives the agent for a gap:</p>
-<pre><code># is there an open gap issue for this area?
-gh issue list --label domain-gap --state open --search "&lt;area&gt;"
-
-# none: create it, and assign it to the engineer who runs the grill
-gh issue create --label domain-gap --assignee @me \
-  --title "&lt;repo&gt;: no skill for &lt;area&gt;" --body "&lt;the request&gt;"</code></pre>
-<p>The result: the rules grow from real feature work, not from a separate project. Each gap has an owner from the first day, and no rule lives only in 1 person's head.</p>
-
-<h2>The plugin marketplace</h2>
-<p>I designed and led a Claude Code plugin marketplace for <strong>5 product repos</strong>. A shared plugin holds the team standards and the workflow. A domain plugin for each product holds its business rules. Hooks load those rules into the agent's context, and open a GitHub issue when a rule is missing.</p>
-<h3>A plugin ships only if it makes the output better</h3>
-<p>Each plugin release goes through 3 gates:</p>
-<ul class="plain">
-  <li>CI checks on each pull request.</li>
-  <li>A version and a change log through Changesets, so each team knows what changed.</li>
-  <li>An eval suite that runs the same tasks with and without each skill. If the result with the skill is not better, the skill does not ship.</li>
-</ul>
-
-<h2>Rules that keep AI-written React clean</h2>
-<p>An agent writes code fast, so the rules must be clear before it starts:</p>
-<ul class="plain">
-  <li><strong>Test first, where a test earns its place.</strong> A table decides. Business rules, parsers, hooks with logic and every bug fix get a failing test first. Layout and thin glue get a visual check instead.</li>
-  <li><strong>TypeScript rules.</strong> Parse outside data at the edge of the app. Give each meaning its own type, so the compiler catches a mixed-up value.</li>
-  <li><strong>One acceptance criterion at a time.</strong> The agent stops when the tests and the typecheck pass, then commits.</li>
-</ul>
-
-<h2>One skills plugin for every platform</h2>
-<p>Each platform team (web, Android, iOS, backend) had its own skills in its own place. I asked each team to move its skills into one engineering plugin, with one shared folder for skills that every team uses. I was accountable for the move. Now every AI agent loads its skills from one place. A CI gate checks the version, the plugin structure and a security scan on each pull request.</p>
-
-<h2>AI agents in Slack</h2>
-<p>With a teammate, I built 2 AI agents in Slack: one for product work and one for tech work. A Slack thread is one session, so a reply continues the same conversation. The tech agent is a lead agent. It starts one helper agent for each platform, and the helpers work in parallel.</p>
-<div class="dg-wrap">
-<svg class="dg" viewBox="0 0 728 268" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="slack-agents-title slack-agents-desc">
-<title id="slack-agents-title">Slack agents: a lead agent and its helpers</title>
-<desc id="slack-agents-desc">A person asks the lead agent in a Slack thread. The lead agent starts one helper agent for each platform. The helpers work in parallel, each in its own sandbox, and report back. The lead agent replies once in the thread.</desc>
-<defs><marker id="sa-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-head"/></marker></defs>
-<rect x="4" y="8" width="720" height="212" rx="12" class="p p-lane"/>
-<path class="a" d="M176,105 L271,105" marker-end="url(#sa-arrow)"/>
-<path class="a a-dash" d="M272,127 L177,127" marker-end="url(#sa-arrow)"/>
-<path class="a" d="M440,103 L480,103 Q488,103 488,95 L488,72.0 Q488,64.0 496,64.0 L535,64.0" marker-end="url(#sa-arrow)"/>
-<path class="a" d="M440,129 L480,129 Q488,129 488,137 L488,160.0 Q488,168.0 496,168.0 L535,168.0" marker-end="url(#sa-arrow)"/>
-<rect x="204.0" y="85" width="40" height="12" class="dg-mask"/><text x="224.0" y="94" class="t-arrow">ASK</text>
-<rect x="200.0" y="135" width="48" height="12" class="dg-mask"/><text x="224.0" y="144" class="t-arrow">ONE REPLY</text>
-<rect x="24" y="84" width="152" height="64" rx="6" class="dg-mask"/>
-<rect x="24" y="84" width="152" height="64" rx="6" class="n-person"/>
-<text x="100.0" y="114.0" class="t-name n-person-t">Person in Slack</text>
-<text x="100.0" y="128.0" class="t-sub n-person-s">THREAD = SESSION</text>
-<rect x="272" y="76" width="168" height="80" rx="6" class="dg-mask"/>
-<rect x="272" y="76" width="168" height="80" rx="6" class="n-agent"/>
-<text x="356.0" y="114.0" class="t-name n-agent-t">Lead agent</text>
-<text x="356.0" y="128.0" class="t-sub n-agent-s">PLANS, STARTS HELPERS</text>
-<rect x="536" y="36" width="168" height="56" rx="6" class="dg-mask"/>
-<rect x="536" y="36" width="168" height="56" rx="6" class="n-agent"/>
-<text x="620.0" y="62.0" class="t-name n-agent-t">Web helper</text>
-<text x="620.0" y="76.0" class="t-sub n-agent-s">OWN SANDBOX + SKILLS</text>
-<rect x="536" y="140" width="168" height="56" rx="6" class="dg-mask"/>
-<rect x="536" y="140" width="168" height="56" rx="6" class="n-agent"/>
-<text x="620.0" y="166.0" class="t-name n-agent-t">Backend helper</text>
-<text x="620.0" y="180.0" class="t-sub n-agent-s">OWN SANDBOX + SKILLS</text>
-<text x="620.0" y="120.0" class="t-cap">up to 4 in parallel</text>
-<rect x="4" y="236" width="24" height="14" rx="3" class="n-agent"/><text x="36" y="247" class="t-leg">AI agent (Claude Code in a sandbox)</text>
-<rect x="300" y="236" width="24" height="14" rx="3" class="n-person"/><text x="332" y="247" class="t-leg">Person</text>
-</svg>
-</div>
-<p>My part: the agent prompts, the skills each agent loads, and the gate that stops the work until the PM approves the PRD.</p>
-
-<h2>Teaching the team</h2>
-<p>A workflow only helps if people use it. I run sessions for engineers, review pull requests that AI agents wrote, and help PMs and designers use the planning flow.</p>
 
 <h2>What I learned</h2>
-<h3>A better model does not fix a bad spec</h3>
-<p>Most bad AI output came from a vague input. The largest gain came from the business-rule check before the spec, not from a newer model.</p>
-<h3>Put a rule in a hook, not in a prompt</h3>
-<p>The agent can forget an instruction. It cannot skip a hook. A rule that must never break belongs in a hook or a CI check.</p>
-<h3>Less context is better context</h3>
-<p>A long instruction file makes the agent miss the rules that matter. Short entry files, path-scoped rules, and a word limit in CI keep the context small.</p>
-<h3>The engineer's job changes</h3>
-<p>Engineers write less code by hand. They own more of the requirements, the gates, and the final approval.</p>
-
-<h2>What this page does not claim</h2>
 <ul class="plain">
-  <li>The work repos are private, so this page describes the method, not the code.</li>
-  <li>Steps 1 to 6 of the workflow come from an open-source skills workflow. My work is the business-rule check, the hooks, the plugins, and the staging merge.</li>
-  <li>The eval suite compares results with and without each skill. I did not keep the raw runs of the first evals, so this page does not give a score.</li>
-  <li>The whole-team flow started in November 2026 and is still rolling out. The page gives the team size, not usage numbers.</li>
-  <li>A teammate built most of the Slack agent service. My part is the prompts, the skills and the PRD approval gate.</li>
+  <li><b>A better model does not fix a bad spec.</b> The biggest gain came from checking the business rules before the spec.</li>
+  <li><b>Put a rule in a hook, not in a prompt.</b> The agent can forget a prompt. It cannot skip a hook.</li>
+  <li><b>Less context is better context.</b> Short skill files and path-scoped rules beat one long instruction file.</li>
+</ul>
+
+<h2>Honest notes</h2>
+<ul class="plain">
+  <li>The work repos are private, so this page shows the method, not the code.</li>
+  <li>The whole-team flow started in November 2026 and is still rolling out. I give the team size, not usage numbers.</li>
+  <li>A teammate built most of the Slack agent service.</li>
 </ul>
 
 <footer class="contact">
