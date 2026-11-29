@@ -193,7 +193,7 @@ ul.plain li { margin-bottom: 8px; }
 <p class="lede">A planning and coding workflow where AI agents do the slow work and a person approves each step. From a PM's first idea to a merged pull request. Built at Mudah.my, March to November 2026.</p>
 <ul class="plain facts">
   <li><b>55+ people</b> use it: 40+ engineers on 5 platforms, 5 PMs, 5 designers, 5 QAs.</li>
-  <li><b>I own</b> the product and web workflows. The other platforms built their own version from it.</li>
+  <li><b>I designed and built</b> the product and web workflows. The other platforms built their own version from it.</li>
   <li><b>Every step</b> has a person who approves it. No pull request merges without a human.</li>
 </ul>
 
@@ -204,7 +204,7 @@ ul.plain li { margin-bottom: 8px; }
 <div class="dg-wrap dg-wide">
 <svg class="dg" viewBox="0 0 960 300" style="min-width:900px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-flow-title team-flow-desc">
 <title id="team-flow-title">From idea to merge: who does each step</title>
-<desc id="team-flow-desc">Five steps in one line. The PM grills the idea against the business rules and approves the PRD. The designer runs the design check: the agent asks the PM each gap on Slack, the PM answers, and the designer updates the design until there are 0 gaps. The PM approves the design spec and prototype and hands off to the tech agent. QA approves the test cases, and the engineering lead and QA approve the master spec. Then the flow splits into web, backend, Android and iOS, each with its own sub-agent that writes its spec, builds test-first and opens a pull request. I own the product steps and the web platform. The other platforms run their own version of my workflow.</desc>
+<desc id="team-flow-desc">Five steps in one line. The PM grills the idea against the business rules and approves the PRD. The designer runs the design check: the agent asks the PM each gap on Slack, the PM answers, and the designer updates the design until there are 0 gaps. The PM approves the design spec and prototype and hands off to the tech agent. QA approves the test cases, and the engineering lead and QA approve the master spec. Then the flow splits into web, backend, Android and iOS, each with its own sub-agent that writes its spec, builds test-first and opens a pull request. I designed the product steps and the web platform. The other platforms run their own version of my workflow.</desc>
 <defs><marker id="tf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-head"/></marker></defs>
 <path class="a" d="M136,140 L163,140" marker-end="url(#tf-arrow)"/>
 <path class="a" d="M280,140 L307,140" marker-end="url(#tf-arrow)"/>
@@ -280,7 +280,7 @@ ul.plain li { margin-bottom: 8px; }
   <li><span class="what">Design spec and prototype</span><span class="owner both">Agent, then PM</span><span class="why">The PM approves and hands off <code>prd.md</code>, <code>design-spec.md</code> and <code>prototype.html</code>.</span></li>
   <li><span class="what">Test cases</span><span class="owner both">Agent, then QA</span><span class="why">The tech agent writes the test cases. QA approves them.</span></li>
   <li><span class="what">Master spec</span><span class="owner both">Agent, then Eng lead</span><span class="why">One spec for every platform: scope, shared decisions and the API. The Eng lead and QA approve it.</span></li>
-  <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">Each platform has its own sub-agent that writes its spec. I own web.</span></li>
+  <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">Each platform has its own sub-agent that writes its spec. I built the web one.</span></li>
   <li><span class="what">Build with TDD</span><span class="owner agent">Agent</span><span class="why">Test first, one acceptance criterion at a time, then an AI review.</span></li>
   <li><span class="what">Review and merge</span><span class="owner human">Person</span><span class="why">A person reviews the pull request and merges it.</span></li>
 </ol>
@@ -289,7 +289,7 @@ ul.plain li { margin-bottom: 8px; }
 <dl class="hooks">
   <div><dt>Context engineering</dt><dd>The agent loads only the rules for the task: CLAUDE.md, path-scoped rules, ADRs and a glossary. Before each grill, it checks the request against the business rules and opens a GitHub issue for any gap.</dd></div>
   <div><dt>Hooks</dt><dd>A prompt is a request; a hook is a rule. Hooks block unsafe commands, and stop the agent until the tests and the typecheck pass.</dd></div>
-  <div><dt>Plugins + evals</dt><dd>A Claude Code plugin marketplace for 5 product repos, then one skills plugin for all 5 platform teams. I led the move. Each skill ships only if an eval shows it makes the output better.</dd></div>
+  <div><dt>Plugins + evals</dt><dd>A Claude Code plugin marketplace for 5 product repos, then one skills plugin for all 5 platform teams. I helped the teams move. Each skill ships only if an eval shows it makes the output better.</dd></div>
   <div><dt>React + TS rules</dt><dd>A test-first table for business rules, hooks with logic and bug fixes. TypeScript rules that parse outside data at the edge and give each meaning its own type.</dd></div>
   <div><dt>Slack agents</dt><dd>With a teammate: a product agent and a tech agent in Slack. The tech agent starts one sub-agent per platform, in parallel. I wrote the prompts, the skills and the PRD approval gate.</dd></div>
   <div><dt>Teaching</dt><dd>I run sessions for engineers, review pull requests written by AI agents, and help PMs and designers use the flow.</dd></div>
