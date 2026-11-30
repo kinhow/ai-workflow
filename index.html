@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wong Kin How: AI Workflow Case Study</title>
-<meta name="description" content="Senior Frontend Developer in Kuala Lumpur. I make AI coding agents safe for a product team: context engineering, Claude Code hooks, subagents, plugins, and a spec-driven workflow.">
+<meta name="description" content="Senior Frontend Developer in Kuala Lumpur. I make AI coding agents safe to ship with: context engineering, Claude Code hooks, subagents, plugins, and a spec-driven workflow.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kinhow.github.io/ai-workflow/">
-<meta property="og:title" content="Wong Kin How: I make AI coding agents safe for a product team">
+<meta property="og:title" content="Wong Kin How: I make AI coding agents safe to ship with">
 <meta property="og:description" content="Senior Frontend Developer in Kuala Lumpur. Context engineering, Claude Code hooks, subagents, plugins, and a spec-driven workflow, in the order that I built them.">
 <meta property="og:image" content="https://kinhow.github.io/ai-workflow/og.png">
 <meta property="og:image:width" content="1200">
@@ -189,18 +189,32 @@ ul.plain li { margin-bottom: 8px; }
   </nav>
 </header>
 
-<h1>I make AI agents safe for a whole product&nbsp;team.</h1>
-<p class="lede">A planning and coding workflow where AI agents do the slow work and a person approves each step. From a PM's first idea to a merged pull request. Built at Mudah.my, March to November 2026.</p>
+<h1>I make AI agents safe to ship&nbsp;with.</h1>
+<p class="lede">A coding workflow my frontend team uses every day: AI agents do the slow work, and a person approves each step. Then a proof of concept that takes it from a PM's first idea to a merged pull request. Built at Mudah.my in 2026.</p>
 <ul class="plain facts">
-  <li><b>55+ people</b> use it: 40+ engineers on 5 platforms, 5 PMs, 5 designers, 5 QAs.</li>
-  <li><b>I designed and built</b> the product and web workflows. The other platforms built their own version from it.</li>
+  <li><b>My frontend team</b> uses the web workflow every day. I designed it and built its skills.</li>
+  <li><b>The whole-team flow</b> is a proof of concept from November 2026. The other platforms built their own version from it.</li>
   <li><b>Every step</b> has a person who approves it. No pull request merges without a human.</li>
 </ul>
 
 <h2>The problem</h2>
 <p>AI agents write code fast, but they don't know the business rules. Fast code that quietly breaks a rule is found late, or by a user. So the real question was: what must the agent know before it starts, and what must it pass before it merges?</p>
 
-<h2>The workflow</h2>
+<h2>The web workflow, used every day</h2>
+<p>This is how my frontend team ships with AI agents. Each step is a skill I wrote. A dev starts it, and a person merges at the end.</p>
+<ol class="flow">
+  <li><span class="what">Web spec<code>to-web-spec</code></span><span class="owner both">Agent, then dev</span><span class="why">Turns the approved master spec into one GitHub issue for desktop and mobile web.</span></li>
+  <li><span class="what">Build<code>implement</code></span><span class="owner agent">Agent</span><span class="why">Builds the spec in code, one acceptance criterion at a time, test-first where the test table says so.</span></li>
+  <li><span class="what">Verify<code>verify-&lt;repo&gt;</code></span><span class="owner agent">Agent</span><span class="why">Starts the real app and runs Playwright end-to-end checks. <code>create-verification-skill</code> sets up Playwright and writes each repo's own verify skill.</span></li>
+  <li><span class="what">Clean up<code>prune-comments</code></span><span class="owner agent">Agent</span><span class="why">Deletes needless code comments from the diff and flags the code they excuse.</span></li>
+  <li><span class="what">Draft PR<code>create-pr</code></span><span class="owner agent">Agent</span><span class="why">Pushes the branch and opens a draft pull request with a Summary, Evidence and Merge risk.</span></li>
+  <li><span class="what">AI review<code>review-pr</code></span><span class="owner agent">Agent</span><span class="why">Runs Claude Code's code review at one fixed setting and posts the findings on the pull request.</span></li>
+  <li><span class="what">Review and merge</span><span class="owner human">Dev</span><span class="why">A person reads the pull request and the findings, then merges. No pull request merges without a human.</span></li>
+</ol>
+<p class="caption">Rules the agent follows at every step: <code>tdd</code> (red then green, one seam at a time, and when a test is not needed) and <code>typescript-best-practices</code>.</p>
+
+<h2>Next: the whole-team flow (proof of concept)</h2>
+<p>Started in November 2026 with a teammate, run by agents in Slack. It stretches the web workflow back to the PM's first idea and out to every platform. It is not in daily use yet.</p>
 <div class="dg-wrap dg-wide">
 <svg class="dg" viewBox="0 0 960 300" style="min-width:900px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="team-flow-title team-flow-desc">
 <title id="team-flow-title">From idea to merge: who does each step</title>
@@ -281,7 +295,7 @@ ul.plain li { margin-bottom: 8px; }
   <li><span class="what">Test cases</span><span class="owner both">Agent, then QA</span><span class="why">The tech agent writes the test cases. QA approves them.</span></li>
   <li><span class="what">Master spec</span><span class="owner both">Agent, then Eng lead</span><span class="why">One spec for every platform: scope, shared decisions and the API. The Eng lead and QA approve it.</span></li>
   <li><span class="what">Platform specs</span><span class="owner both">Sub-agent, then platform dev</span><span class="why">Each platform has its own sub-agent that writes its spec. I built the web one.</span></li>
-  <li><span class="what">Build with TDD</span><span class="owner agent">Agent</span><span class="why">Test first, one acceptance criterion at a time, then an AI review.</span></li>
+  <li><span class="what">Build with TDD</span><span class="owner agent">Agent</span><span class="why">On web, the workflow above.</span></li>
   <li><span class="what">Review and merge</span><span class="owner human">Person</span><span class="why">A person reviews the pull request and merges it.</span></li>
 </ol>
 
@@ -291,7 +305,7 @@ ul.plain li { margin-bottom: 8px; }
   <div><dt>Hooks</dt><dd>A prompt is a request; a hook is a rule. Hooks block unsafe commands, and stop the agent until the tests and the typecheck pass.</dd></div>
   <div><dt>Plugins + evals</dt><dd>A Claude Code plugin marketplace for 5 product repos, then one skills plugin for all 5 platform teams. I helped the teams move. Each skill ships only if an eval shows it makes the output better.</dd></div>
   <div><dt>React + TS rules</dt><dd>A test-first table for business rules, hooks with logic and bug fixes. TypeScript rules that parse outside data at the edge and give each meaning its own type.</dd></div>
-  <div><dt>Slack agents</dt><dd>With a teammate: a product agent and a tech agent in Slack. The tech agent starts one sub-agent per platform, in parallel. I wrote the prompts, the skills and the PRD approval gate.</dd></div>
+  <div><dt>Slack agents</dt><dd>Proof of concept, with a teammate: a product agent and a tech agent in Slack. The tech agent starts one sub-agent per platform, in parallel. I wrote the prompts, the skills and the PRD approval gate.</dd></div>
   <div><dt>Teaching</dt><dd>I run sessions for engineers, review pull requests written by AI agents, and help PMs and designers use the flow.</dd></div>
 </dl>
 
@@ -305,7 +319,7 @@ ul.plain li { margin-bottom: 8px; }
 <h2>Honest notes</h2>
 <ul class="plain">
   <li>The work repos are private, so this page shows the method, not the code.</li>
-  <li>The whole-team flow started in November 2026 and is still rolling out. I give the team size, not usage numbers.</li>
+  <li>The web workflow is in daily use by my frontend team. The whole-team flow and the Slack agents are a proof of concept from November 2026. I give no usage numbers.</li>
   <li>A teammate built most of the Slack agent service.</li>
 </ul>
 
