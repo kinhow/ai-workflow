@@ -202,16 +202,79 @@ ul.plain li { margin-bottom: 8px; }
 
 <h2>The web workflow, used every day</h2>
 <p>This is how my frontend team ships with AI agents. Each step is a skill I wrote. A dev starts it, and a person merges at the end.</p>
+<div class="dg-wrap dg-wide">
+<svg class="dg" viewBox="0 0 936 300" style="min-width:900px" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="web-flow-title web-flow-desc">
+<title id="web-flow-title">The web workflow: seven steps from spec to merge</title>
+<desc id="web-flow-desc">Seven steps in one line. The agent writes the web spec and a dev approves it. The agent builds it one acceptance criterion at a time; implement loads the tdd and typescript-best-practices skills. The agent verifies it with Playwright, using a verify skill that create-verification-skill sets up once per repo. The agent prunes needless comments, opens a draft pull request and posts an AI review. A dev reviews and merges.</desc>
+<defs><marker id="wf-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" class="dg-head"/></marker></defs>
+<path class="a" d="M128,112 L147,112" marker-end="url(#wf-arrow)"/>
+<path class="a" d="M260,112 L279,112" marker-end="url(#wf-arrow)"/>
+<path class="a" d="M392,112 L411,112" marker-end="url(#wf-arrow)"/>
+<path class="a" d="M524,112 L543,112" marker-end="url(#wf-arrow)"/>
+<path class="a" d="M656,112 L675,112" marker-end="url(#wf-arrow)"/>
+<path class="a" d="M788,112 L807,112" marker-end="url(#wf-arrow)"/>
+<path class="a a-dash" d="M336,56 L336,83" marker-end="url(#wf-arrow)"/>
+<rect x="256" y="8" width="160" height="48" rx="6" class="dg-mask"/>
+<rect x="256" y="8" width="160" height="48" rx="6" class="n-other"/>
+<text x="336" y="27" class="t-name n-other-t">Setup, once per repo</text>
+<text x="336" y="43" class="t-sub n-other-s">create-verification-skill</text>
+<path class="a a-dash" d="M204,140 L204,175" marker-end="url(#wf-arrow)"/>
+<rect x="208" y="150" width="44" height="12" class="dg-mask"/><text x="230" y="159" class="t-arrow">LOADS</text>
+<rect x="114" y="176" width="180" height="60" rx="6" class="dg-mask"/>
+<rect x="114" y="176" width="180" height="60" rx="6" class="n-other"/>
+<text x="204" y="196" class="t-name n-other-t">Rules on every build</text>
+<text x="204" y="212" class="t-sub n-other-s">tdd</text>
+<text x="204" y="225" class="t-sub n-other-s">typescript-best-practices</text>
+<rect x="16" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="16" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="72" y="103" class="t-name n-mine-t">Web spec</text>
+<text x="72" y="118" class="t-sub n-mine-s">to-web-spec</text>
+<text x="72" y="130" class="t-sub n-mine-s">DEV APPROVES</text>
+<rect x="148" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="148" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="204" y="103" class="t-name n-mine-t">Build</text>
+<text x="204" y="118" class="t-sub n-mine-s">implement</text>
+<text x="204" y="130" class="t-sub n-mine-s">ONE AC AT A TIME</text>
+<rect x="280" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="280" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="336" y="103" class="t-name n-mine-t">Verify</text>
+<text x="336" y="118" class="t-sub n-mine-s">verify-&lt;repo&gt;</text>
+<text x="336" y="130" class="t-sub n-mine-s">PLAYWRIGHT E2E</text>
+<rect x="412" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="412" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="468" y="103" class="t-name n-mine-t">Clean up</text>
+<text x="468" y="118" class="t-sub n-mine-s">prune-comments</text>
+<text x="468" y="130" class="t-sub n-mine-s">DIFF ONLY</text>
+<rect x="544" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="544" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="600" y="103" class="t-name n-mine-t">Draft PR</text>
+<text x="600" y="118" class="t-sub n-mine-s">create-pr</text>
+<text x="600" y="130" class="t-sub n-mine-s">SUMMARY + EVIDENCE</text>
+<rect x="676" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="676" y="84" width="112" height="56" rx="6" class="n-mine"/>
+<text x="732" y="103" class="t-name n-mine-t">AI review</text>
+<text x="732" y="118" class="t-sub n-mine-s">review-pr</text>
+<text x="732" y="130" class="t-sub n-mine-s">FINDINGS ON PR</text>
+<rect x="808" y="84" width="112" height="56" rx="6" class="dg-mask"/>
+<rect x="808" y="84" width="112" height="56" rx="6" class="n-person"/>
+<text x="864" y="103" class="t-name n-person-t">Merge</text>
+<text x="864" y="118" class="t-sub n-person-s">DEV REVIEWS</text>
+<text x="864" y="130" class="t-sub n-person-s">HUMAN ONLY</text>
+<rect x="16" y="270" width="24" height="14" rx="3" class="n-mine"/><text x="48" y="281" class="t-leg">Agent step: a skill I wrote</text>
+<rect x="250" y="270" width="24" height="14" rx="3" class="n-person"/><text x="282" y="281" class="t-leg">Person</text>
+<rect x="380" y="270" width="24" height="14" rx="3" class="n-other"/><text x="412" y="281" class="t-leg">Skill it loads or sets up</text>
+</svg>
+</div>
 <ol class="flow">
   <li><span class="what">Web spec<code>to-web-spec</code></span><span class="owner both">Agent, then dev</span><span class="why">Turns the approved master spec into one GitHub issue for desktop and mobile web.</span></li>
-  <li><span class="what">Build<code>implement</code></span><span class="owner agent">Agent</span><span class="why">Builds the spec in code, one acceptance criterion at a time, test-first where the test table says so.</span></li>
+  <li><span class="what">Build<code>implement</code></span><span class="owner agent">Agent</span><span class="why">Builds the spec in code, one acceptance criterion at a time. It loads <code>tdd</code> (test-first where the test table says so) and <code>typescript-best-practices</code>.</span></li>
   <li><span class="what">Verify<code>verify-&lt;repo&gt;</code></span><span class="owner agent">Agent</span><span class="why">Starts the real app and runs Playwright end-to-end checks. <code>create-verification-skill</code> sets up Playwright and writes each repo's own verify skill.</span></li>
   <li><span class="what">Clean up<code>prune-comments</code></span><span class="owner agent">Agent</span><span class="why">Deletes needless code comments from the diff and flags the code they excuse.</span></li>
   <li><span class="what">Draft PR<code>create-pr</code></span><span class="owner agent">Agent</span><span class="why">Pushes the branch and opens a draft pull request with a Summary, Evidence and Merge risk.</span></li>
   <li><span class="what">AI review<code>review-pr</code></span><span class="owner agent">Agent</span><span class="why">Runs Claude Code's code review at one fixed setting and posts the findings on the pull request.</span></li>
   <li><span class="what">Review and merge</span><span class="owner human">Dev</span><span class="why">A person reads the pull request and the findings, then merges. No pull request merges without a human.</span></li>
 </ol>
-<p class="caption">Rules the agent follows at every step: <code>tdd</code> (red then green, one seam at a time, and when a test is not needed) and <code>typescript-best-practices</code>.</p>
+<p class="caption"><code>implement</code> loads <code>tdd</code> (red then green, one seam at a time, and when a test is not needed) and <code>typescript-best-practices</code> on every build.</p>
 
 <h2>Next: the whole-team flow (proof of concept)</h2>
 <p>Started in November 2026 with a teammate, run by agents in Slack. It stretches the web workflow back to the PM's first idea and out to every platform. It is not in daily use yet.</p>
